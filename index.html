@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSAT question lookup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div><h1>LSAT question lookup</h1><p class="sub">Snap, paste or upload a question to get the LSAT Hacks explanation and the 7Sage page.</p></div>
+  <button class="link" id="openSettings">Settings</button>
+</header>
+
+<div id="drop" tabindex="0" role="button" aria-label="Add a question image">
+  <p>Paste a screenshot (Ctrl/Cmd+V), drop an image here, or choose one.</p>
+  <div class="row">
+    <label class="btn" style="margin:0">Take photo<input type="file" id="cam" accept="image/*" capture="environment" hidden></label>
+    <label class="btn" style="margin:0">Upload image<input type="file" id="up" accept="image/*" hidden></label>
+    <button id="pasteBtn" type="button">Paste from clipboard</button>
+  </div>
+  <img id="preview" alt="Question you added">
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="out"></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="cfgForm">
+    <h2 style="margin-top:0">Settings</h2>
+    <label for="proxy">Your own CORS proxy (optional)</label><input type="text" id="proxy" placeholder="https://your-worker.example.workers.dev/?url=">
+    <p class="hint">Lookups run through free public proxies, which can be slow or rate-limited. If you set your own, it's tried first. The URL is followed by the encoded address to fetch.</p>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button value="cancel">Cancel</button><button value="save" id="saveCfg">Save</button></div>
+  </form>
+</dialog>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
