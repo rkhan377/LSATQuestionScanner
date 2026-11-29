@@ -1,5 +1,4 @@
 const $ = id => document.getElementById(id);
-const saved = () => { try { return JSON.parse(localStorage.getItem("lsatlookup") || "{}"); } catch { return {}; } };
 const status = (t, err) => { $("status").textContent = t; $("status").className = err ? "err" : ""; };
 let busy = false;
 
@@ -25,17 +24,10 @@ $("pasteBtn").addEventListener("click", async () => {
   } catch { status("Clipboard access was blocked. Press Ctrl/Cmd+V instead.", true); }
 });
 
-/* ---------- settings ---------- */
-$("openSettings").onclick = () => { $("proxy").value = saved().proxy || ""; $("dlg").showModal(); };
-$("cfgForm").addEventListener("submit", e => {
-  if (e.submitter?.value === "save") localStorage.setItem("lsatlookup", JSON.stringify({ proxy: $("proxy").value.trim() }));
-});
-
 /* ---------- network ---------- */
-// Fetch a page as text through the first proxy that answers.
+// Fetch a page as text through the configured proxy.
 async function proxied(url) {
-  const list = [saved().proxy, ...DEFAULTS.proxies].filter(Boolean);
-  for (const p of list) {
+  for (const p of DEFAULTS.proxies) {
     try {
       const r = await fetch(p + encodeURIComponent(url), { signal: AbortSignal.timeout(12000) });
       if (r.ok) return await r.text();
@@ -88,7 +80,7 @@ async function search(site, q) {
       if (hits.length) return hits.slice(0, 3);
     } catch {}
   }
-  if (!reached) throw new Error("Search is unavailable right now (the public proxies may be busy). Wait a moment and try again, or add your own proxy in Settings.");
+  if (!reached) throw new Error("Search is unavailable right now. The proxy may be busy; wait a moment and try again.");
   return [];
 }
 

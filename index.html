@@ -11,7 +11,6 @@
 <main>
 <header>
   <div><h1>LSAT question lookup</h1><p class="sub">Snap, paste or upload a question to get the LSAT Hacks explanation and the 7Sage page.</p></div>
-  <button class="link" id="openSettings">Settings</button>
 </header>
 
 <div id="drop" tabindex="0" role="button" aria-label="Add a question image">
@@ -25,15 +24,6 @@
 </div>
 <div id="status" role="status" aria-live="polite"></div>
 <div id="out"></div>
-
-<dialog id="dlg">
-  <form method="dialog" id="cfgForm">
-    <h2 style="margin-top:0">Settings</h2>
-    <label for="proxy">Your own CORS proxy (optional)</label><input type="text" id="proxy" placeholder="https://your-worker.example.workers.dev/?url=">
-    <p class="hint">Lookups run through free public proxies, which can be slow or rate-limited. If you set your own, it's tried first. The URL is followed by the encoded address to fetch.</p>
-    <div class="row" style="justify-content:flex-end;margin-top:16px"><button value="cancel">Cancel</button><button value="save" id="saveCfg">Save</button></div>
-  </form>
-</dialog>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>

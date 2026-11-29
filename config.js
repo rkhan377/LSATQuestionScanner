@@ -1,9 +1,7 @@
-// Public CORS proxies, tried in order. Browsers can't read other sites directly,
-// so searches and explanation pages go through these. Add your own proxy first for reliability.
+// Browsers can't read other sites directly, so searches and explanation pages
+// go through this CORS proxy.
 const DEFAULTS = {
   proxies: [
-    "https://api.allorigins.win/raw?url=",
-    "https://corsproxy.io/?url=",
-    "https://api.codetabs.com/v1/proxy/?quest="
+    "https://restless-glade-2645.ridak100.workers.dev/?url="
   ]
 };
